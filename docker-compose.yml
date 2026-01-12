@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - cabal-cache:/root/.cabal
+    command: cabal run api2spec-fixture-servant
+
+  # Development shell - use this for interactive development
+  dev:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - cabal-cache:/root/.cabal
+    command: bash
+    stdin_open: true
+    tty: true
+
+volumes:
+  cabal-cache:
