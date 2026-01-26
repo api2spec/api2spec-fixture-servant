@@ -20,5 +20,13 @@ services:
     stdin_open: true
     tty: true
 
+  # Test runner
+  test:
+    build: .
+    volumes:
+      - .:/app
+      - cabal-cache:/root/.cabal
+    command: sh -c "cabal update && cabal test --test-show-details=direct"
+
 volumes:
   cabal-cache:

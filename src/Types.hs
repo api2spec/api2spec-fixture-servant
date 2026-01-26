@@ -25,16 +25,26 @@ data CreateUser = CreateUser
 instance ToJSON CreateUser
 instance FromJSON CreateUser
 
--- | Post type for nested resources
-data Post = Post
+-- | BlogPost type for nested resources
+data BlogPost = BlogPost
   { postId :: Int
   , postUserId :: Int
   , postTitle :: Text
   , postBody :: Text
   } deriving (Eq, Show, Generic)
 
-instance ToJSON Post
-instance FromJSON Post
+instance ToJSON BlogPost
+instance FromJSON BlogPost
+
+-- | Create post request (without postId field)
+data CreatePost = CreatePost
+  { createPostUserId :: Int
+  , createPostTitle :: Text
+  , createPostBody :: Text
+  } deriving (Eq, Show, Generic)
+
+instance ToJSON CreatePost
+instance FromJSON CreatePost
 
 -- | Health check response
 data HealthStatus = HealthStatus
