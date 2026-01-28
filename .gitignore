@@ -1,5 +1,33 @@
+# Cabal
+dist/
 dist-newstyle/
+.cabal-sandbox/
+cabal.sandbox.config
+*.cabal.bak
+
+# Stack
+.stack-work/
+
+# GHC
+.ghc.environment.*
 *.hi
 *.o
-*.cabal.bak
-.ghc.environment.*
+*.dyn_hi
+*.dyn_o
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
